@@ -322,6 +322,18 @@
   .reveal.in{opacity:1;transform:translateY(0);}
 
   /* ---------- PROBLEM ---------- */
+  #qualificacao{position:relative;}
+  #qualificacao::before{
+    content:"";
+    position:absolute;
+    top:20%;left:50%;
+    transform:translateX(-50%);
+    width:640px;height:640px;
+    background:radial-gradient(circle, rgba(201,162,39,0.14) 0%, rgba(201,162,39,0) 70%);
+    pointer-events:none;
+  }
+  .quiz-panel{position:relative;z-index:1;}
+
   .problem-list{
     display:grid;
     grid-template-columns:1fr 1fr;
@@ -332,7 +344,24 @@
   .problem-item{
     background:var(--ink);
     padding:30px 32px;
+    position:relative;
+    border-left:2px solid transparent;
+    transition:border-color .25s ease, background .25s ease;
   }
+  .problem-item:hover{
+    border-left-color:var(--gold);
+    background:var(--ink-soft);
+  }
+  .clause{position:relative;}
+  .clause::before{
+    content:"";
+    position:absolute;
+    left:-24px;top:0;bottom:0;
+    width:2px;
+    background:transparent;
+    transition:background .25s ease;
+  }
+  .clause:hover::before{background:var(--gold);}
   .problem-item .mark{
     color:var(--redline);
     font-family:var(--mono);
@@ -522,6 +551,59 @@
     margin:0 auto 34px;
   }
 
+  .price-block{
+    display:inline-flex;
+    flex-direction:column;
+    align-items:center;
+    background:var(--ink-soft);
+    border:1px solid rgba(201,162,39,0.3);
+    border-radius:8px;
+    padding:28px 40px 26px;
+    margin-bottom:34px;
+  }
+  .price-label{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:14px;
+  }
+  .price-values{
+    display:flex;
+    align-items:baseline;
+    gap:16px;
+  }
+  .price-old{
+    font-family:var(--mono);
+    font-size:20px;
+    color:var(--redline);
+    opacity:0.75;
+  }
+  .price-new{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:44px;
+    text-decoration:none;
+    color:var(--ink);
+    background:var(--gold);
+    padding:2px 12px;
+    border-radius:4px;
+    box-shadow:0 8px 22px rgba(201,162,39,0.28);
+  }
+  .price-note{
+    margin-top:16px;
+    font-size:13.5px;
+    color:var(--text-on-ink-dim);
+    max-width:380px;
+    text-align:center;
+    line-height:1.6;
+  }
+  @media (max-width:500px){
+    .price-block{padding:24px 24px 22px;}
+    .price-new{font-size:34px;}
+  }
+
   footer{
     border-top:1px solid rgba(241,238,228,0.1);
     padding:36px 0;
@@ -694,10 +776,10 @@
           <div>
             <span class="clause-tag" style="color:var(--redline);">§3 — Pra quem é</span>
             <h2>Esse workshop é pra você?</h2>
-            <p>Responda 3 perguntas rápidas pra confirmar se faz sentido pro seu momento.</p>
+            <p>Responda 2 perguntas rápidas pra confirmar se faz sentido pro seu momento.</p>
           </div>
           <div class="progress">
-            <span id="progressText">0 de 3 respondidas</span>
+            <span id="progressText">0 de 2 respondidas</span>
             <div class="progress-bar"><span id="progressFill"></span></div>
           </div>
         </div>
@@ -715,17 +797,6 @@
 
         <div class="quiz-q" data-q="2">
           <span class="qnum">Pergunta 2</span>
-          <h4>Qual seu maior desafio na negociação hoje?</h4>
-          <div class="options">
-            <button class="opt" data-value="objeção de preço">Objeção de preço</button>
-            <button class="opt" data-value="fechar sem parecer insistente">Fechar sem parecer insistente</button>
-            <button class="opt" data-value="perder pra concorrência">Perder pra concorrência</button>
-            <button class="opt" data-value="conduzir a conversa até o fim">Conduzir a conversa até o fim</button>
-          </div>
-        </div>
-
-        <div class="quiz-q" data-q="3">
-          <span class="qnum">Pergunta 3</span>
           <h4>Sua taxa de conversão hoje está...</h4>
           <div class="options">
             <button class="opt" data-value="abaixo do que eu queria">Abaixo do que eu queria</button>
@@ -738,7 +809,7 @@
         <div class="quiz-result" id="quizResult">
           <span class="stamp">✓ perfil confirmado</span>
           <p id="resultText"></p>
-          <a href="#" id="whatsappCta" class="btn-dark" target="_blank" rel="noopener">Garantir minha vaga no workshop →</a>
+          <a href="#" id="whatsappCta" class="btn-dark">Iniciar minha análise →</a>
         </div>
       </div>
     </div>
@@ -790,7 +861,7 @@
       <span class="clause-tag" style="justify-content:center;display:flex;">§5 — Fechamento</span>
       <h2>Sua próxima negociação pode ser diferente.</h2>
       <p>Vagas limitadas pra manter o formato prático e a troca em grupo pequeno.</p>
-      <a href="#" id="finalCta" class="btn-primary" target="_blank" rel="noopener">Quero garantir minha vaga →</a>
+      <a href="#qualificacao" class="btn-primary">Quero fazer minha análise agora →</a>
     </div>
   </section>
 </main>
@@ -803,10 +874,6 @@
 </footer>
 
 <script>
-  // 🔗 Cole aqui o link de checkout do produto no Kiwify
-  const KIWIFY_CHECKOUT_URL = "COLOQUE_AQUI_O_LINK_DO_KIWIFY";
-  document.getElementById('finalCta').href = KIWIFY_CHECKOUT_URL;
-
   // Hero headline word-by-word reveal
   const heroWords = ["Pare", "de", "negociar", "preço.", "<br>", "Comece", "a", "negociar", "<em>valor</em>."];
   const heroTitle = document.getElementById('heroTitle');
@@ -850,7 +917,7 @@
   revealEls.forEach(el => io.observe(el));
 
   // Qualification quiz
-  const answers = {1:null, 2:null, 3:null};
+  const answers = {1:null, 2:null};
   const optButtons = document.querySelectorAll('.opt');
   const progressText = document.getElementById('progressText');
   const progressFill = document.getElementById('progressFill');
@@ -871,19 +938,20 @@
 
   function updateProgress(){
     const answered = Object.values(answers).filter(v => v !== null).length;
-    progressText.textContent = answered + ' de 3 respondidas';
-    progressFill.style.width = (answered / 3 * 100) + '%';
-    if(answered === 3){
+    progressText.textContent = answered + ' de 2 respondidas';
+    progressFill.style.width = (answered / 2 * 100) + '%';
+    if(answered === 2){
       showResult();
     }
   }
 
   function showResult(){
     const frente = answers[1];
-    const desafio = answers[2];
-    const msg = `Perfeito. Pra quem atua com <strong>${frente}</strong> e hoje esbarra em <strong>${desafio}</strong>, o Negociando com Victor foi desenhado exatamente pra esse cenário — método direto, sem enrolação, pra aplicar na próxima conversa que você tiver.`;
+    const conversao = answers[2];
+    const msg = `Perfeito. Baseado no seu perfil como <strong>${frente}</strong>, com conversão atualmente <strong>${conversao}</strong>, vamos te mostrar um caminho personalizado — é rápido, leva menos de 1 minuto.`;
     resultText.innerHTML = msg;
-    whatsappCta.href = KIWIFY_CHECKOUT_URL;
+    const params = new URLSearchParams({frente, conversao});
+    whatsappCta.href = `negociando-com-victor-analise.html?${params.toString()}`;
     quizResult.classList.add('show');
     setTimeout(() => quizResult.scrollIntoView({behavior:'smooth', block:'center'}), 200);
   }
