@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Negociando com Victor — Workshop de Negociação para Consultores e Vendedores</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14181F;
+    --ink-soft:#1D222B;
+    --paper:#EDE7D9;
+    --paper-dim:#E3DCC9;
+    --redline:#C6432B;
+    --gold:#C9A227;
+    --signed:#3C7A5A;
+    --text-on-ink:#F1EEE4;
+    --text-on-ink-dim:#9AA0AC;
+    --text-on-paper:#22201B;
+    --text-on-paper-dim:#5C574B;
+    --display: 'Fraunces', serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+    --radius: 3px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--text-on-ink);
+    font-family:var(--body);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  img{max-width:100%;display:block;}
+
+  ::selection{background:var(--gold);color:var(--ink);}
+
+  .wrap{
+    max-width:1120px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:fixed;
+    top:0;left:0;right:0;
+    z-index:100;
+    backdrop-filter:blur(10px);
+    background:rgba(20,24,31,0.82);
+    border-bottom:1px solid rgba(241,238,228,0.08);
+  }
+  .nav-inner{
+    max-width:1120px;
+    margin:0 auto;
+    padding:18px 32px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .brand{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:19px;
+    letter-spacing:0.01em;
+  }
+  .brand em{font-style:italic;color:var(--gold);}
+  .nav-links{
+    display:flex;
+    gap:36px;
+    align-items:center;
+  }
+  .nav-links a{
+    font-size:14px;
+    color:var(--text-on-ink-dim);
+    position:relative;
+    padding:4px 0;
+    transition:color .25s ease;
+  }
+  .nav-links a::after{
+    content:"";
+    position:absolute;
+    left:0;bottom:0;
+    width:0%;
+    height:1px;
+    background:var(--gold);
+    transition:width .3s ease;
+  }
+  .nav-links a:hover{color:var(--text-on-ink);}
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{
+    font-size:13px;
+    font-weight:600;
+    padding:10px 18px;
+    border:1px solid var(--gold);
+    border-radius:var(--radius);
+    color:var(--ink);
+    background:var(--gold);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .nav-cta:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(201,162,39,0.28);}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;}
+  .burger span{width:22px;height:2px;background:var(--text-on-ink);display:block;}
+  .mobile-menu{
+    display:none;
+    position:fixed;
+    top:60px;left:0;right:0;
+    background:var(--ink-soft);
+    border-bottom:1px solid rgba(241,238,228,0.08);
+    padding:20px 32px 28px;
+    flex-direction:column;
+    gap:18px;
+    z-index:99;
+  }
+  .mobile-menu.open{display:flex;}
+  .mobile-menu a{font-size:15px;color:var(--text-on-ink);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:168px 0 100px;
+    position:relative;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    top:-120px;right:-160px;
+    width:520px;height:520px;
+    background:radial-gradient(circle, rgba(201,162,39,0.16) 0%, rgba(201,162,39,0) 68%);
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:26px;
+    opacity:0;
+    animation:riseIn .7s ease forwards;
+  }
+  .eyebrow::before{
+    content:"";
+    width:26px;height:1px;
+    background:var(--gold);
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:64px;
+    align-items:start;
+  }
+  h1{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:clamp(38px,5.2vw,60px);
+    line-height:1.06;
+    letter-spacing:-0.01em;
+    max-width:640px;
+  }
+  h1 .word{
+    display:inline-block;
+    opacity:0;
+    transform:translateY(16px);
+    animation:riseIn .6s ease forwards;
+    margin-right:0.28ch;
+  }
+  h1 em{font-style:italic;color:var(--gold);font-weight:500;}
+  .hero p.sub{
+    margin-top:26px;
+    font-size:17px;
+    line-height:1.65;
+    color:var(--text-on-ink-dim);
+    max-width:500px;
+    opacity:0;
+    animation:riseIn .7s ease forwards;
+    animation-delay:.5s;
+  }
+  .hero-ctas{
+    margin-top:38px;
+    display:flex;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+    opacity:0;
+    animation:riseIn .7s ease forwards;
+    animation-delay:.65s;
+  }
+  .btn-primary{
+    font-weight:600;
+    font-size:15px;
+    padding:15px 26px;
+    background:var(--gold);
+    color:var(--ink);
+    border-radius:var(--radius);
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(201,162,39,0.3);}
+  .hint{font-size:13px;color:var(--text-on-ink-dim);font-family:var(--mono);}
+
+  @keyframes riseIn{to{opacity:1;transform:translateY(0);}}
+
+  /* redline mockup card */
+  .doc-card{
+    background:var(--paper);
+    color:var(--text-on-paper);
+    border-radius:6px;
+    padding:28px 26px 24px;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.55);
+    transform:rotate(1.2deg);
+    opacity:0;
+    animation:cardIn .8s ease forwards;
+    animation-delay:.3s;
+  }
+  @keyframes cardIn{
+    from{opacity:0;transform:rotate(1.2deg) translateY(24px);}
+    to{opacity:1;transform:rotate(1.2deg) translateY(0);}
+  }
+  .doc-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid rgba(34,32,27,0.15);
+    padding-bottom:12px;
+    margin-bottom:18px;
+  }
+  .doc-label{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--text-on-paper-dim);
+  }
+  .doc-dot{width:7px;height:7px;border-radius:50%;background:var(--redline);display:inline-block;margin-right:6px;}
+  .doc-line{
+    font-family:var(--mono);
+    font-size:13.5px;
+    line-height:1.85;
+  }
+  .doc-line .who{color:var(--text-on-paper-dim);}
+  .doc-line del{
+    color:var(--redline);
+    text-decoration-thickness:1.5px;
+    opacity:0.85;
+  }
+  .doc-line ins{
+    text-decoration:none;
+    color:var(--signed);
+    background:rgba(60,122,90,0.12);
+    padding:1px 4px;
+    border-radius:2px;
+  }
+  #typedInsert::after{
+    content:"";
+    display:inline-block;
+    width:2px;height:13px;
+    background:var(--signed);
+    margin-left:2px;
+    vertical-align:-2px;
+    animation:blink 1s step-end infinite;
+  }
+  @keyframes blink{50%{opacity:0;}}
+  .doc-foot{
+    margin-top:18px;
+    padding-top:14px;
+    border-top:1px dashed rgba(34,32,27,0.18);
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--text-on-paper-dim);
+    display:flex;
+    justify-content:space-between;
+  }
+
+  /* ---------- SECTION SCAFFOLDING ---------- */
+  section{padding:110px 0;}
+  .clause-tag{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--gold);
+    letter-spacing:0.06em;
+    margin-bottom:16px;
+    display:block;
+  }
+  h2{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:clamp(28px,3.6vw,42px);
+    line-height:1.15;
+    max-width:640px;
+  }
+  .section-intro{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:end;
+    margin-bottom:64px;
+  }
+  .section-intro p{
+    color:var(--text-on-ink-dim);
+    font-size:16px;
+    line-height:1.7;
+    max-width:420px;
+  }
+
+  .reveal{
+    opacity:0;
+    transform:translateY(22px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ---------- PROBLEM ---------- */
+  .problem-list{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1px;
+    background:rgba(241,238,228,0.1);
+    border:1px solid rgba(241,238,228,0.1);
+  }
+  .problem-item{
+    background:var(--ink);
+    padding:30px 32px;
+  }
+  .problem-item .mark{
+    color:var(--redline);
+    font-family:var(--mono);
+    font-size:13px;
+    display:block;
+    margin-bottom:10px;
+  }
+  .problem-item p{font-size:16px;line-height:1.6;color:var(--text-on-ink);}
+
+  /* ---------- METHOD / BENEFITS ---------- */
+  .clause-list{
+    display:flex;
+    flex-direction:column;
+  }
+  .clause{
+    display:grid;
+    grid-template-columns:120px 1fr;
+    gap:32px;
+    padding:34px 0;
+    border-top:1px solid rgba(241,238,228,0.12);
+  }
+  .clause:last-child{border-bottom:1px solid rgba(241,238,228,0.12);}
+  .clause-num{
+    font-family:var(--mono);
+    font-size:14px;
+    color:var(--gold);
+    padding-top:4px;
+  }
+  .clause h3{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:22px;
+    margin-bottom:8px;
+  }
+  .clause p{color:var(--text-on-ink-dim);font-size:15.5px;line-height:1.65;max-width:560px;}
+
+  /* ---------- QUALIFICATION QUIZ ---------- */
+  .quiz-panel{
+    background:var(--paper);
+    color:var(--text-on-paper);
+    border-radius:8px;
+    padding:48px 52px;
+  }
+  .quiz-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    margin-bottom:38px;
+    gap:24px;
+    flex-wrap:wrap;
+  }
+  .quiz-top h2{color:var(--text-on-paper);}
+  .quiz-top p{color:var(--text-on-paper-dim);font-size:15px;max-width:320px;}
+  .progress{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--text-on-paper-dim);
+  }
+  .progress-bar{
+    width:140px;height:3px;
+    background:rgba(34,32,27,0.12);
+    margin-top:8px;
+    position:relative;
+    border-radius:2px;
+    overflow:hidden;
+  }
+  .progress-bar span{
+    position:absolute;left:0;top:0;bottom:0;
+    width:0%;
+    background:var(--signed);
+    transition:width .4s ease;
+  }
+  .quiz-q{margin-bottom:34px;}
+  .quiz-q .qnum{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--redline);
+    margin-bottom:10px;
+    display:block;
+  }
+  .quiz-q h4{
+    font-family:var(--display);
+    font-weight:500;
+    font-size:20px;
+    margin-bottom:16px;
+  }
+  .options{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .opt{
+    font-family:var(--body);
+    font-size:14px;
+    padding:11px 18px;
+    border:1px solid rgba(34,32,27,0.2);
+    border-radius:20px;
+    cursor:pointer;
+    background:transparent;
+    color:var(--text-on-paper);
+    transition:all .2s ease;
+  }
+  .opt:hover{border-color:var(--text-on-paper);}
+  .opt.selected{
+    background:var(--ink);
+    color:var(--paper);
+    border-color:var(--ink);
+  }
+  .quiz-result{
+    margin-top:8px;
+    padding-top:32px;
+    border-top:1px dashed rgba(34,32,27,0.2);
+    display:none;
+  }
+  .quiz-result.show{display:block;animation:riseIn .5s ease forwards;}
+  .quiz-result .stamp{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--signed);
+    border:1px solid var(--signed);
+    padding:4px 10px;
+    border-radius:20px;
+    display:inline-block;
+    margin-bottom:16px;
+  }
+  .quiz-result p{font-size:16px;line-height:1.6;max-width:560px;margin-bottom:22px;color:var(--text-on-paper);}
+  .btn-dark{
+    font-weight:600;
+    font-size:15px;
+    padding:15px 26px;
+    background:var(--ink);
+    color:var(--paper);
+    border-radius:var(--radius);
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    transition:transform .2s ease;
+  }
+  .btn-dark:hover{transform:translateY(-2px);}
+
+  /* ---------- PROGRAM ---------- */
+  .program-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:24px;
+  }
+  .program-item{
+    border:1px solid rgba(241,238,228,0.14);
+    padding:26px 28px;
+    border-radius:6px;
+  }
+  .program-item .icon{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--gold);
+    margin-bottom:12px;
+    display:block;
+  }
+  .program-item p{font-size:15.5px;color:var(--text-on-ink);line-height:1.55;}
+
+  /* ---------- FINAL CTA ---------- */
+  .final{
+    text-align:center;
+    padding:130px 0 120px;
+    position:relative;
+  }
+  .final::before{
+    content:"";
+    position:absolute;
+    top:0;left:50%;
+    transform:translateX(-50%);
+    width:700px;height:700px;
+    background:radial-gradient(circle, rgba(201,162,39,0.12) 0%, rgba(201,162,39,0) 70%);
+    pointer-events:none;
+  }
+  .final h2{
+    max-width:700px;
+    margin:0 auto 18px;
+    font-size:clamp(30px,4.4vw,46px);
+  }
+  .final p{
+    color:var(--text-on-ink-dim);
+    font-size:16px;
+    max-width:460px;
+    margin:0 auto 34px;
+  }
+
+  footer{
+    border-top:1px solid rgba(241,238,228,0.1);
+    padding:36px 0;
+  }
+  .foot-inner{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--text-on-ink-dim);
+  }
+
+  @media (max-width:860px){
+    .nav-links{display:none;}
+    .burger{display:flex;}
+    .hero-grid{grid-template-columns:1fr;}
+    .section-intro{grid-template-columns:1fr;gap:20px;}
+    .problem-list{grid-template-columns:1fr;}
+    .clause{grid-template-columns:1fr;gap:8px;}
+    .program-grid{grid-template-columns:1fr;}
+    .quiz-panel{padding:34px 24px;}
+    .doc-card{transform:none;}
+    .hero{padding-top:140px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand">Negociando com <em>Victor</em></div>
+    <nav class="nav-links">
+      <a href="#problema">O Problema</a>
+      <a href="#metodo">O Método</a>
+      <a href="#qualificacao">Pra Quem É</a>
+      <a href="#programa">O Que Você Leva</a>
+      <a href="#inscricao" class="nav-cta">Quero minha vaga</a>
+    </nav>
+    <button class="burger" id="burgerBtn" aria-label="Abrir menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#problema">O Problema</a>
+    <a href="#metodo">O Método</a>
+    <a href="#qualificacao">Pra Quem É</a>
+    <a href="#programa">O Que Você Leva</a>
+    <a href="#inscricao" class="nav-cta" style="display:inline-block;width:fit-content;">Quero minha vaga</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Workshop ao vivo · turma limitada</span>
+        <h1 id="heroTitle"></h1>
+        <p class="sub">Um workshop prático pra consultores e vendedores cansados de perder fechamento pra objeção de preço — e que querem virar esse jogo em uma única conversa.</p>
+        <div class="hero-ctas">
+          <a href="#qualificacao" class="btn-primary">Quero minha vaga →</a>
+          <span class="hint">vagas limitadas para manter o formato prático</span>
+        </div>
+      </div>
+
+      <div class="doc-card">
+        <div class="doc-head">
+          <span class="doc-label"><span class="doc-dot"></span>Transcrição — negociação real</span>
+          <span class="doc-label">§1</span>
+        </div>
+        <div class="doc-line"><span class="who">Cliente:</span> "Consigo um desconto?"</div>
+        <div class="doc-line" style="margin-top:10px;">
+          <span class="who">Vendedor (antes):</span> <del>"Deixa eu ver com meu gerente..."</del>
+        </div>
+        <div class="doc-line" style="margin-top:10px;">
+          <span class="who">Vendedor (depois):</span> <ins id="typedInsert"></ins>
+        </div>
+        <div class="doc-foot">
+          <span>status: em negociação</span>
+          <span>cláusula revisada</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEMA -->
+  <section id="problema">
+    <div class="wrap">
+      <div class="section-intro reveal">
+        <div>
+          <span class="clause-tag">§1 — O problema</span>
+          <h2>O que está custando suas vendas hoje</h2>
+        </div>
+        <p>Não é falta de produto bom, nem de esforço. É a forma como a conversa de fechamento é conduzida — e isso dá pra treinar.</p>
+      </div>
+
+      <div class="problem-list reveal">
+        <div class="problem-item">
+          <span class="mark">— objeção de preço</span>
+          <p>Você entrega uma proposta boa e ainda assim ouve "vou pensar" na hora de fechar.</p>
+        </div>
+        <div class="problem-item">
+          <span class="mark">— margem</span>
+          <p>Toda objeção vira desconto automático — e quem paga a conta é a sua margem.</p>
+        </div>
+        <div class="problem-item">
+          <span class="mark">— condução</span>
+          <p>Você sabe o produto de cor, mas trava justamente na hora de conduzir o fechamento.</p>
+        </div>
+        <div class="problem-item">
+          <span class="mark">— leitura</span>
+          <p>Cada "não" parece definitivo, quando na real é só uma cláusula em aberto pra negociar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MÉTODO -->
+  <section id="metodo" style="background:var(--ink-soft);">
+    <div class="wrap">
+      <div class="section-intro reveal">
+        <div>
+          <span class="clause-tag">§2 — O método</span>
+          <h2>O que muda depois do workshop</h2>
+        </div>
+        <p>Quatro mudanças práticas que você aplica na mesma semana, sem depender de decorar script.</p>
+      </div>
+
+      <div class="clause-list reveal">
+        <div class="clause">
+          <span class="clause-num">§2.1</span>
+          <div>
+            <h3>Reformular objeção em critério de decisão</h3>
+            <p>Transformar "tá caro" numa conversa sobre valor percebido — sem parecer que está se defendendo.</p>
+          </div>
+        </div>
+        <div class="clause">
+          <span class="clause-num">§2.2</span>
+          <div>
+            <h3>Condução da conversa de fechamento</h3>
+            <p>Um roteiro flexível pra levar o cliente até o "sim" sem soar forçado ou insistente.</p>
+          </div>
+        </div>
+        <div class="clause">
+          <span class="clause-num">§2.3</span>
+          <div>
+            <h3>Leitura do timing certo pra negociar</h3>
+            <p>Saber exatamente quando ceder, quando segurar posição e quando encerrar a conversa.</p>
+          </div>
+        </div>
+        <div class="clause">
+          <span class="clause-num">§2.4</span>
+          <div>
+            <h3>Respostas prontas pras objeções mais comuns</h3>
+            <p>Preço, concorrência, "vou pensar", "não é prioridade agora" — cada uma com uma saída testada.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUALIFICAÇÃO -->
+  <section id="qualificacao">
+    <div class="wrap">
+      <div class="quiz-panel reveal">
+        <div class="quiz-top">
+          <div>
+            <span class="clause-tag" style="color:var(--redline);">§3 — Pra quem é</span>
+            <h2>Esse workshop é pra você?</h2>
+            <p>Responda 3 perguntas rápidas pra confirmar se faz sentido pro seu momento.</p>
+          </div>
+          <div class="progress">
+            <span id="progressText">0 de 3 respondidas</span>
+            <div class="progress-bar"><span id="progressFill"></span></div>
+          </div>
+        </div>
+
+        <div class="quiz-q" data-q="1">
+          <span class="qnum">Pergunta 1</span>
+          <h4>Qual é sua principal frente hoje?</h4>
+          <div class="options">
+            <button class="opt" data-value="consultoria">Consultoria</button>
+            <button class="opt" data-value="vendas b2b">Vendas B2B</button>
+            <button class="opt" data-value="vendas b2c">Vendas B2C</button>
+            <button class="opt" data-value="consultoria e vendas">Consultoria + vendas</button>
+          </div>
+        </div>
+
+        <div class="quiz-q" data-q="2">
+          <span class="qnum">Pergunta 2</span>
+          <h4>Qual seu maior desafio na negociação hoje?</h4>
+          <div class="options">
+            <button class="opt" data-value="objeção de preço">Objeção de preço</button>
+            <button class="opt" data-value="fechar sem parecer insistente">Fechar sem parecer insistente</button>
+            <button class="opt" data-value="perder pra concorrência">Perder pra concorrência</button>
+            <button class="opt" data-value="conduzir a conversa até o fim">Conduzir a conversa até o fim</button>
+          </div>
+        </div>
+
+        <div class="quiz-q" data-q="3">
+          <span class="qnum">Pergunta 3</span>
+          <h4>Sua taxa de conversão hoje está...</h4>
+          <div class="options">
+            <button class="opt" data-value="abaixo do que eu queria">Abaixo do que eu queria</button>
+            <button class="opt" data-value="ok, mas dá pra melhorar">Ok, mas dá pra melhorar</button>
+            <button class="opt" data-value="boa, porém instável">Boa, porém instável</button>
+            <button class="opt" data-value="eu nem meço direito">Eu nem meço direito</button>
+          </div>
+        </div>
+
+        <div class="quiz-result" id="quizResult">
+          <span class="stamp">✓ perfil confirmado</span>
+          <p id="resultText"></p>
+          <a href="#" id="whatsappCta" class="btn-dark" target="_blank" rel="noopener">Garantir minha vaga no workshop →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMA -->
+  <section id="programa" style="background:var(--ink-soft);">
+    <div class="wrap">
+      <div class="section-intro reveal">
+        <div>
+          <span class="clause-tag">§4 — O que você leva</span>
+          <h2>Tudo pra aplicar na sua próxima negociação</h2>
+        </div>
+        <p>Formato enxuto, pensado pra sair do zero pro aplicável no mesmo dia.</p>
+      </div>
+
+      <div class="program-grid reveal">
+        <div class="program-item">
+          <span class="icon">// 01</span>
+          <p>Aula ao vivo com o Victor, ~2h, 100% prática — sem enrolação de teoria genérica.</p>
+        </div>
+        <div class="program-item">
+          <span class="icon">// 02</span>
+          <p>Roteiro de condução de negociação pronto pra aplicar na sua próxima conversa.</p>
+        </div>
+        <div class="program-item">
+          <span class="icon">// 03</span>
+          <p>Banco de respostas pras objeções mais comuns do seu mercado.</p>
+        </div>
+        <div class="program-item">
+          <span class="icon">// 04</span>
+          <p>Sessão de perguntas abertas pra discutir casos reais da sua carteira.</p>
+        </div>
+        <div class="program-item">
+          <span class="icon">// 05</span>
+          <p>Acesso à gravação por tempo limitado, pra rever quando quiser.</p>
+        </div>
+        <div class="program-item">
+          <span class="icon">// 06</span>
+          <p>Grupo pequeno — turma limitada pra manter a troca próxima com o Victor.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final" id="inscricao">
+    <div class="wrap">
+      <span class="clause-tag" style="justify-content:center;display:flex;">§5 — Fechamento</span>
+      <h2>Sua próxima negociação pode ser diferente.</h2>
+      <p>Vagas limitadas pra manter o formato prático e a troca em grupo pequeno.</p>
+      <a href="#" id="finalCta" class="btn-primary" target="_blank" rel="noopener">Quero garantir minha vaga →</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>Negociando com Victor — por Qualifica.IA</span>
+    <span>@qualifica.ia</span>
+  </div>
+</footer>
+
+<script>
+  // 🔗 Cole aqui o link de checkout do produto no Kiwify
+  const KIWIFY_CHECKOUT_URL = "COLOQUE_AQUI_O_LINK_DO_KIWIFY";
+  document.getElementById('finalCta').href = KIWIFY_CHECKOUT_URL;
+
+  // Hero headline word-by-word reveal
+  const heroWords = ["Pare", "de", "negociar", "preço.", "<br>", "Comece", "a", "negociar", "<em>valor</em>."];
+  const heroTitle = document.getElementById('heroTitle');
+  let delay = 0;
+  heroWords.forEach((w) => {
+    if(w === "<br>"){ heroTitle.appendChild(document.createElement('br')); return; }
+    const span = document.createElement('span');
+    span.className = 'word';
+    span.innerHTML = w;
+    span.style.animationDelay = delay + 's';
+    heroTitle.appendChild(span);
+    delay += 0.09;
+  });
+
+  // Typewriter for redline insertion
+  const insertText = '"Faz sentido. Antes, deixa eu te mostrar por que esse investimento se paga — aí você decide se o desconto ainda importa."';
+  const typedEl = document.getElementById('typedInsert');
+  let i = 0;
+  function typeChar(){
+    if(i < insertText.length){
+      typedEl.textContent += insertText.charAt(i);
+      i++;
+      setTimeout(typeChar, 18);
+    }
+  }
+  setTimeout(typeChar, 1600);
+
+  // Mobile menu
+  const burgerBtn = document.getElementById('burgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burgerBtn.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){ entry.target.classList.add('in'); }
+    });
+  }, {threshold:0.15});
+  revealEls.forEach(el => io.observe(el));
+
+  // Qualification quiz
+  const answers = {1:null, 2:null, 3:null};
+  const optButtons = document.querySelectorAll('.opt');
+  const progressText = document.getElementById('progressText');
+  const progressFill = document.getElementById('progressFill');
+  const quizResult = document.getElementById('quizResult');
+  const resultText = document.getElementById('resultText');
+  const whatsappCta = document.getElementById('whatsappCta');
+
+  optButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const qBlock = btn.closest('.quiz-q');
+      const qNum = qBlock.getAttribute('data-q');
+      qBlock.querySelectorAll('.opt').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      answers[qNum] = btn.getAttribute('data-value');
+      updateProgress();
+    });
+  });
+
+  function updateProgress(){
+    const answered = Object.values(answers).filter(v => v !== null).length;
+    progressText.textContent = answered + ' de 3 respondidas';
+    progressFill.style.width = (answered / 3 * 100) + '%';
+    if(answered === 3){
+      showResult();
+    }
+  }
+
+  function showResult(){
+    const frente = answers[1];
+    const desafio = answers[2];
+    const msg = `Perfeito. Pra quem atua com <strong>${frente}</strong> e hoje esbarra em <strong>${desafio}</strong>, o Negociando com Victor foi desenhado exatamente pra esse cenário — método direto, sem enrolação, pra aplicar na próxima conversa que você tiver.`;
+    resultText.innerHTML = msg;
+    whatsappCta.href = KIWIFY_CHECKOUT_URL;
+    quizResult.classList.add('show');
+    setTimeout(() => quizResult.scrollIntoView({behavior:'smooth', block:'center'}), 200);
+  }
+</script>
+
+</body>
+</html>
